@@ -4,7 +4,7 @@ const { Schema } = mongoose;
 
 const productShema = new Schema(
     {
-        seller_uid: { type: String, required: true, trim: true },
+        seller_id: { type: String, required: true, trim: true },
         id: { type: String, required: true, trim: true, unique: true },
         title: { type: String, required: true, trim: true },
         author: { type: String, required: true, trim: true },

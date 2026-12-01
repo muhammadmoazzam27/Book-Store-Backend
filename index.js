@@ -4,6 +4,7 @@ const cors = require("cors");
 const { connectDB } = require("./src/database/mongodb");
 const auth = require("./src/routes/auth");
 const { checkCloudinaryConnection } = require("./src/database/cloudinary");
+const product = require("./src/routes/product");
 
 const app = express();
 
@@ -19,6 +20,8 @@ connectDB();
 checkCloudinaryConnection();
 
 app.use("/api/auth", auth);
+
+app.use("/api/product", product)
 
 app.get("/", (req, res) => {
     res.send(`A server is running on PORT ${PORT}`)
