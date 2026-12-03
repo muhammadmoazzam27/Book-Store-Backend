@@ -129,4 +129,36 @@ router.get("/user/role", verfiyToken, async (req, res) => {
 
 })
 
+router.get("/get/all/users", verfiyToken, async (req, res) => {
+
+    try {
+
+        const uid = req.uid;
+
+        const user = await Users.findOne({ uid });
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found", success: false, isError: true })
+        }
+
+        const userRole = user.role;
+
+        if (userRole === "Super Admin") {
+
+            const allUsers = await Users.find({});
+
+            return res.status(200).json({ message: "get all users successfully", success: true, isError: false, allUsers })
+
+        }
+
+        return res.status(401).json({ message: "Access denied!", success: false, isError: true })
+
+    }
+    catch (error) {
+        console.error("Error => ", error);
+        return res.status(500).json({ message: "Something went wrong", success: false, isError: true })
+    }
+
+})
+
 module.exports = router;
